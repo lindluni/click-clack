@@ -1,7 +1,8 @@
 name: Release
 
 # Push a tag like v1.0.0 (matching the version in tauri.conf.json) to build
-# installers for every platform and attach them to a draft GitHub release.
+# installers for every platform, attach them to a GitHub release, and publish
+# it as the latest release once every build has succeeded.
 on:
   push:
     tags: ['v*']
@@ -49,12 +50,21 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --draft --target "$GITHUB_SHA" \
-              --title "Click Clack $TAG" \
-              --notes "Download the installer for your computer below."
+          # Reuse the draft if this is a re-run, otherwise create one.
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq "[.[] | select(.tag_name == \"$TAG\" and .draft)][0].id // empty")
+          if [ -z "$id" ]; then
+            id=$(gh api "repos/$GITHUB_REPOSITORY/releases" -X POST \
+              -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" \
+              -f name="Click Clack $TAG" \
+              -f body="Download the installer for your computer below." \
+              -F draft=true --jq .id)
           fi
-          echo "id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$TAG\") | .id" | head -n1)" >> "$GITHUB_OUTPUT"
+          if [ -z "$id" ]; then
+            echo "::error::Could not find or create a draft release for $TAG"
+            exit 1
+          fi
+          echo "id=$id" >> "$GITHUB_OUTPUT"
 
   build:
     name: ${{ matrix.name }}
@@ -124,3 +134,27 @@ jobs:
           releaseName: Click Clack ${{ env.TAG }}
           releaseBody: Download the installer for your computer below.
           args: --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+
+  publish:
+    name: Publish release
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify installers were attached
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/releases/${{ needs.prepare.outputs.release-id }}" --jq '.assets | length')
+          echo "Release has $count assets"
+          # Six builds, at least one installer each.
+          if [ "$count" -lt 6 ]; then
+            echo "::error::Expected installers from all six builds but found only $count assets"
+            exit 1
+          fi
+
+      - name: Publish and mark as latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/${{ needs.prepare.outputs.release-id }}" -X PATCH \
+            -F draft=false -F prerelease=false -f make_latest=true

@@ -1,7 +1,7 @@
 {
   "name": "click-clack",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A joyful, toddler-safe keyboard playground: press a letter or number, hear music, watch things pop.",
   "type": "module",
   "scripts": {
