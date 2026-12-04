@@ -115,9 +115,12 @@ jobs:
 
       - run: npm ci
 
-      - uses: tauri-apps/tauri-action@v0
+      - uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           releaseId: ${{ needs.prepare.outputs.release-id }}
+          # v1 updates the name and body of the release, so keep them as created.
+          releaseName: Click Clack ${{ env.TAG }}
+          releaseBody: Download the installer for your computer below.
           args: --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
