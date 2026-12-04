@@ -54,7 +54,7 @@ the app. Settings are remembered.
 
 ## Development
 
-Prerequisites: [Rust](https://rustup.rs), Node.js 20+, and the
+Prerequisites: [Rust](https://rustup.rs), Node.js 26+, and the
 [Tauri system dependencies](https://tauri.app/start/prerequisites/) for your OS.
 
 ```sh
