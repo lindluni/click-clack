@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b1f8f"/>
+      <stop offset="0.6" stop-color="#8a3fd1"/>
+      <stop offset="1" stop-color="#ff8fb1"/>
+    </linearGradient>
+    <radialGradient id="aurora" cx="0.25" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#5ad7ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5ad7ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6dcff"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9ccb"/>
+      <stop offset="0.5" stop-color="#ff4f9a"/>
+      <stop offset="1" stop-color="#d6337a"/>
+    </linearGradient>
+    <radialGradient id="star" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#fff3a6"/>
+      <stop offset="0.45" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#f29a12"/>
+    </radialGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#aurora)"/>
+  <g fill="#fff" opacity="0.85">
+    <circle cx="200" cy="250" r="8"/><circle cx="830" cy="190" r="6"/><circle cx="760" cy="330" r="5"/>
+    <circle cx="170" cy="560" r="6"/><circle cx="880" cy="620" r="7"/>
+  </g>
+  <!-- keycap -->
+  <rect x="232" y="300" width="560" height="560" rx="120" fill="#b9a8ef"/>
+  <rect x="232" y="268" width="560" height="560" rx="120" fill="url(#cap)"/>
+  <path d="M300 330 Q512 290 724 330" stroke="#fff" stroke-width="26" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <!-- letter A -->
+  <path d="M512 380 L650 720 L585 720 L557 645 L467 645 L439 720 L374 720 Z M486 590 L538 590 L512 515 Z"
+        fill="url(#letter)" stroke="#7a1d4c" stroke-width="22" stroke-linejoin="round" paint-order="stroke"/>
+  <!-- star friend -->
+  <g transform="translate(770 255) rotate(12)">
+    <path d="M0 -150 L44 -58 L144 -46 L70 22 L90 122 L0 72 L-90 122 L-70 22 L-144 -46 L-44 -58 Z"
+          fill="url(#star)" stroke="url(#star)" stroke-width="40" stroke-linejoin="round"/>
+    <ellipse cx="-30" cy="-10" rx="11" ry="16" fill="#2b1846"/>
+    <ellipse cx="30" cy="-10" rx="11" ry="16" fill="#2b1846"/>
+    <circle cx="-26" cy="-16" r="5" fill="#fff"/><circle cx="34" cy="-16" r="5" fill="#fff"/>
+    <path d="M-20 22 Q0 42 20 22" stroke="#2b1846" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <ellipse cx="-58" cy="16" rx="16" ry="9" fill="#ff6996" opacity="0.5"/>
+    <ellipse cx="58" cy="16" rx="16" ry="9" fill="#ff6996" opacity="0.5"/>
+  </g>
+</svg>

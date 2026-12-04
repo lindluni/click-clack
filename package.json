@@ -1,0 +1,16 @@
+{
+  "name": "click-clack",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A joyful, toddler-safe keyboard playground: press a letter or number, hear music, watch things pop.",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

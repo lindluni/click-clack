@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Click Clack</title>
+    <link rel="preload" href="fonts/Fredoka-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Play area"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <div id="intro" aria-live="polite">
+      <h1 class="logo" aria-label="Click Clack">
+        <span style="--i: 0; --c: #ff6fae">C</span><span style="--i: 1; --c: #ff9a4d">l</span><span style="--i: 2; --c: #ffd23f">i</span><span style="--i: 3; --c: #7ed957">c</span><span style="--i: 4; --c: #36d1c4">k</span>
+        <span class="gap"></span>
+        <span style="--i: 5; --c: #4bb8ff">C</span><span style="--i: 6; --c: #7c8cff">l</span><span style="--i: 7; --c: #a879ff">a</span><span style="--i: 8; --c: #e07bff">c</span><span style="--i: 9; --c: #ff6fae">k</span>
+      </h1>
+      <p class="hint">Press any letter or number!</p>
+      <div class="keycaps" aria-hidden="true">
+        <span style="--i: 0">A</span><span style="--i: 1">B</span><span style="--i: 2">C</span><span style="--i: 3">1</span><span style="--i: 4">2</span><span style="--i: 5">3</span>
+      </div>
+    </div>
+
+    <button id="parent-lock" type="button" aria-label="Grown-ups: press and hold for 3 seconds">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle class="track" cx="24" cy="24" r="21" />
+        <circle class="progress" cx="24" cy="24" r="21" />
+        <rect x="16" y="22" width="16" height="12" rx="3" />
+        <path d="M19 22v-4a5 5 0 0 1 10 0v4" />
+      </svg>
+      <span class="tip">Keep holding…</span>
+    </button>
+
+    <div id="parent-panel" hidden>
+      <div class="card" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <h2 id="panel-title">Grown-up corner</h2>
+        <p id="lock-status" class="status"></p>
+        <button id="grant-access" type="button" class="grant" hidden>Open Accessibility settings</button>
+
+        <label class="row slider">
+          <span>Volume</span>
+          <input type="range" min="0" max="100" step="1" data-setting="volume" />
+        </label>
+        <label class="row toggle">
+          <span>Music notes &amp; pops</span>
+          <input type="checkbox" data-setting="notes" />
+          <i class="switch"></i>
+        </label>
+        <label class="row toggle">
+          <span>Dreamy background music</span>
+          <input type="checkbox" data-setting="pad" />
+          <i class="switch"></i>
+        </label>
+        <label class="row toggle">
+          <span>Say letters &amp; numbers aloud</span>
+          <input type="checkbox" data-setting="speak" />
+          <i class="switch"></i>
+        </label>
+
+        <div class="actions">
+          <button id="resume" type="button" class="primary">Back to playing</button>
+          <button id="exit" type="button" class="danger">Exit Click Clack</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

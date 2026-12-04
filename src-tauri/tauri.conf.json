@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Click Clack",
+  "version": "1.0.0",
+  "identifier": "com.lindluni.clickclack",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Click Clack",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 480,
+        "center": true,
+        "visible": false,
+        "decorations": false,
+        "resizable": false,
+        "focus": true,
+        "zoomHotkeysEnabled": false,
+        "backgroundColor": "#1a1038"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Education",
+    "shortDescription": "A joyful, toddler-safe keyboard playground",
+    "longDescription": "Click Clack turns the keyboard into a toddler-safe musical playground. Every letter and number plays a note and pops a cheerful character onto the screen; every other key is ignored.",
+    "copyright": "Copyright © 2026 lindluni",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}
