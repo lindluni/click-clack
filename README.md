@@ -80,16 +80,27 @@ can also open it in a browser (`python3 -m http.server -d src`) to iterate on vi
 
 ## Building for macOS, Windows and Linux
 
-Tauri apps use each platform's native webview, so installers are built on each OS. The
-[`Build` workflow](.github/workflows/build.yml) does this on GitHub Actions for every push and pull
-request:
+Tauri apps use each platform's native webview, so installers are built on GitHub Actions runners
+for each OS. The [`Build` workflow](.github/workflows/build.yml) checks every push and pull request.
 
-- macOS: `.app` and `.dmg` for Apple Silicon and Intel
-- Windows: `.msi` and NSIS `.exe`
-- Linux: `.deb`, `.rpm` and `.AppImage`
+## Releasing
 
-Installers are uploaded as workflow artifacts. Push a tag such as `v1.0.0` to also attach them to
-a draft GitHub release.
+The [`Release` workflow](.github/workflows/release.yml) builds a separate installer for each
+architecture (no universal binaries) and attaches them to a **draft** GitHub release:
+
+| Platform | Architectures | Installers |
+|---|---|---|
+| macOS | Apple Silicon (aarch64), Intel (x86_64) | `.dmg`, `.app` |
+| Windows | x64, ARM64 | x64: `.msi`, `.exe`; ARM64: `.exe` |
+| Linux | x64, ARM64 | `.deb`, `.rpm`, `.AppImage` |
+
+1. Bump the version in `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `package.json`.
+2. Tag and push: `git tag v1.0.1 && git push origin v1.0.1` (or run the workflow manually with a tag).
+3. Review the draft release on GitHub and publish it.
+
+The workflow fails early if the tag doesn't match the app version. The Linux ARM64 build uses a
+native ARM runner, which is free for public repositories but billed for private ones. Builds are
+unsigned; add Apple and Windows signing secrets before distributing widely.
 
 ## Credits
 
